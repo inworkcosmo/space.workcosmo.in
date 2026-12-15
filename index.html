@@ -17,6 +17,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <script crossorigin src="https://unpkg.com/@daily-co/daily-js"></script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
 
@@ -34,55 +35,164 @@
           <div class="brand-copy">
             <p class="eyebrow">Company Operating System</p>
             <h1>Enter your Space.</h1>
-            <p>One identity layer for Hire, Core, and Perform.</p>
+            <p>One identity layer for Hire and AI.</p>
           </div>
         </div>
 
-        <form id="login-form" class="login-card">
-          <div>
-            <p class="eyebrow">Unified Login</p>
-            <h2>Welcome back</h2>
+        <div class="login-card" style="gap: 18px">
+          <div style="display: flex; gap: 8px; background: #f1f5f9; padding: 4px; border-radius: 12px;">
+            <button id="mode-workspace-btn" type="button" style="flex: 1; padding: 8px 12px; border-radius: 9px; border: 0; font-weight: 700; font-size: 13px; cursor: pointer; background: #ffffff; color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+              Workspace Login
+            </button>
+            <button id="mode-interview-btn" type="button" style="flex: 1; padding: 8px 12px; border-radius: 9px; border: 0; font-weight: 700; font-size: 13px; cursor: pointer; background: transparent; color: #64748b;">
+              Take Interview (HOD)
+            </button>
           </div>
 
-          <label>
-            <span>Client ID</span>
-            <input
-              id="client-id"
-              type="text"
-              name="clientId"
-              autocomplete="off"
-              placeholder="client id"
-            />
-          </label>
+          <form id="login-form" style="display: grid; gap: 16px;">
+            <div>
+              <p class="eyebrow">Unified Login</p>
+              <h2>Welcome back</h2>
+            </div>
 
-          <label>
-            <span>Email</span>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              autocomplete="username"
-              placeholder="name@company.com"
-            />
-          </label>
+            <label>
+              <span>Client ID</span>
+              <input
+                id="client-id"
+                type="text"
+                name="clientId"
+                autocomplete="off"
+                placeholder="client id"
+              />
+            </label>
 
-          <label>
-            <span>Password</span>
-            <input
-              id="password"
-              type="password"
-              name="password"
-              autocomplete="current-password"
-              placeholder="Password"
-            />
-          </label>
+            <label>
+              <span>Email</span>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                autocomplete="username"
+                placeholder="name@company.com"
+              />
+            </label>
 
-          <button type="submit">Enter Space</button>
-          <button id="reset-password" type="button" class="link-button">
-            Send password reset
-          </button>
-          <p id="login-error" class="feedback hidden"></p>
-        </form>
+            <label>
+              <span>Password</span>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Password"
+              />
+            </label>
+
+            <button type="submit">Enter Space</button>
+            <button id="reset-password" type="button" class="link-button">
+              Send password reset
+            </button>
+            <p id="login-error" class="feedback hidden"></p>
+          </form>
+
+          <form id="hod-interview-form" class="hidden" style="display: grid; gap: 16px;">
+            <div>
+              <p class="eyebrow">Manager &amp; HOD Access</p>
+              <h2>Take Interview</h2>
+            </div>
+
+            <label>
+              <span>Manager / HOD Email</span>
+              <input
+                id="hod-email"
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="hod@company.com"
+              />
+            </label>
+
+            <label>
+              <span>Interview Passkey</span>
+              <input
+                id="hod-passkey"
+                type="password"
+                name="passkey"
+                required
+                autocomplete="off"
+                placeholder="Enter passkey from email"
+              />
+            </label>
+
+            <button type="submit" style="background: #7c3aed;">Unlock &amp; Attend Interview</button>
+            <p id="hod-error" class="feedback hidden"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="space-interview-view" class="dashboard hidden" style="padding: 20px; display: grid; gap: 16px;">
+        <div class="dashboard-top-bar">
+          <div class="brand-lockup compact dashboard-brand">
+            <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Workcosmo" />
+            <span id="space-meet-title">Interview Session</span>
+          </div>
+          <div class="top-bar-actions" style="display: flex; gap: 8px; align-items: center;">
+            <span id="space-meet-meta" style="font-size: 12px; color: #64748b; font-weight: 600;"></span>
+            <button id="space-end-score-btn" type="button" class="top-bar-button" style="background: #d97706; color: #fff; border-color: #d97706;">
+              <i class="fas fa-clipboard-check"></i> End Call &amp; Score Candidate
+            </button>
+          </div>
+        </div>
+
+        <div id="space-daily-container" style="min-height: 75vh; width: 100%; border-radius: 16px; overflow: hidden; background: #0f172a; border: 1px solid #1e293b;"></div>
+
+        <div id="space-feedback-panel" class="hidden" style="max-width: 680px; margin: 24px auto; width: 100%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 28px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px;">
+            <div>
+              <p class="eyebrow" style="color: #d97706;">Mandatory Evaluation (Locked)</p>
+              <h2 style="margin: 4px 0 0;">Candidate 1–10 Scorecard</h2>
+              <p id="space-fb-meta" style="font-size: 13px; color: #64748b; margin-top: 4px;"></p>
+            </div>
+            <div style="text-align: right; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 10px 16px;">
+              <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #3b82f6;">Overall</div>
+              <div id="space-fb-overall" style="font-size: 24px; font-weight: 900; color: #1d4ed8;">70%</div>
+            </div>
+          </div>
+          <form id="space-feedback-form" style="display: grid; gap: 16px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+              <label>
+                <span>Technical / Role Fit (1–10)</span>
+                <input id="space-score-tech" name="technical" type="number" min="1" max="10" value="7" required />
+              </label>
+              <label>
+                <span>Communication (1–10)</span>
+                <input id="space-score-comm" name="communication" type="number" min="1" max="10" value="7" required />
+              </label>
+              <label>
+                <span>Problem Solving / Fit (1–10)</span>
+                <input id="space-score-prob" name="problemSolving" type="number" min="1" max="10" value="7" required />
+              </label>
+            </div>
+            <label>
+              <span>Suitability &amp; Next Process Decision</span>
+              <select name="decision" required style="padding: 12px 14px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px;">
+                <option value="">Select recommendation...</option>
+                <option value="Selected - Move to Next Round">Selected - Move to Next Round</option>
+                <option value="Selected - Final / Offer">Selected - Final / Offer</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Rejected">Rejected</option>
+                <option value="No Show">No Show</option>
+              </select>
+            </label>
+            <label>
+              <span>Detailed Feedback &amp; Remarks</span>
+              <textarea name="notes" rows="4" required placeholder="Share strengths, concerns, and hiring recommendation..." style="padding: 12px 14px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; resize: none;"></textarea>
+            </label>
+            <p id="space-fb-error" class="feedback hidden"></p>
+            <button type="submit" id="space-fb-submit">Submit Scorecard &amp; Unlock HR</button>
+          </form>
+        </div>
       </section>
 
       <section id="dashboard-view" class="dashboard hidden">

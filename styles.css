@@ -575,24 +575,6 @@ button:disabled {
     color: #2563eb;
 }
 
-.dock-module[data-module="core"] {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0.05) 100%);
-    border-color: rgba(168, 85, 247, 0.25);
-}
-
-.dock-module[data-module="core"] i {
-    color: #a855f7;
-}
-
-.dock-module[data-module="perform"] {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.05) 100%);
-    border-color: rgba(16, 185, 129, 0.25);
-}
-
-.dock-module[data-module="perform"] i {
-    color: #10b981;
-}
-
 .dock-module[data-module="ai"] {
     background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, rgba(249, 115, 22, 0.05) 100%);
     border-color: rgba(249, 115, 22, 0.25);
@@ -1043,56 +1025,6 @@ button:disabled {
 
 .module-card[data-module="hire"]:not(.module-card-disabled):hover .module-state {
     background: #2563eb;
-    color: #ffffff;
-}
-
-/* Core module colors (Purple) */
-.module-card[data-module="core"] {
-    border-top: 4px solid #7c3aed;
-}
-
-.module-card[data-module="core"] .module-icon {
-    background: #f5f3ff;
-    color: #7c3aed;
-}
-
-.module-card[data-module="core"]:not(.module-card-disabled):hover {
-    border-color: rgba(124, 58, 237, 0.3);
-    box-shadow: 0 20px 25px -5px rgba(124, 58, 237, 0.08), 0 10px 10px -5px rgba(124, 58, 237, 0.03);
-}
-
-.module-card[data-module="core"] .module-state {
-    background: #f5f3ff;
-    color: #7c3aed;
-}
-
-.module-card[data-module="core"]:not(.module-card-disabled):hover .module-state {
-    background: #7c3aed;
-    color: #ffffff;
-}
-
-/* Perform module colors (Emerald Green) */
-.module-card[data-module="perform"] {
-    border-top: 4px solid #059669;
-}
-
-.module-card[data-module="perform"] .module-icon {
-    background: #ecfdf5;
-    color: #059669;
-}
-
-.module-card[data-module="perform"]:not(.module-card-disabled):hover {
-    border-color: rgba(5, 150, 105, 0.3);
-    box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.08), 0 10px 10px -5px rgba(5, 150, 105, 0.03);
-}
-
-.module-card[data-module="perform"] .module-state {
-    background: #ecfdf5;
-    color: #059669;
-}
-
-.module-card[data-module="perform"]:not(.module-card-disabled):hover .module-state {
-    background: #059669;
     color: #ffffff;
 }
 

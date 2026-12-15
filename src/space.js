@@ -520,13 +520,12 @@ const SUPPORT_KNOWLEDGE = [
       "launch",
       "product",
       "hire",
-      "core",
-      "perform",
+      "ai",
       "app",
       "dashboard",
     ],
     answer:
-      "🚀 You can launch modules (Hire, Core, Perform, AI) by clicking their corresponding active icons in the floating dock at the bottom of your dashboard.",
+      "🚀 You can launch modules (Hire, AI) by clicking their corresponding active icons in the floating dock at the bottom of your dashboard.",
   },
   {
     keywords: [
@@ -825,3 +824,201 @@ function initWorkspace(user, profile, company) {
     chatModal?.classList.add("hidden");
   });
 }
+
+/* ─────────────────────────────────────────────
+   Manager / HOD Interview Portal (Email + Passkey)
+───────────────────────────────────────────── */
+
+(function initSpaceHodInterviewPortal() {
+  const workspaceBtn = document.getElementById("mode-workspace-btn");
+  const interviewBtn = document.getElementById("mode-interview-btn");
+  const loginForm = document.getElementById("login-form");
+  const hodForm = document.getElementById("hod-interview-form");
+  const hodError = document.getElementById("hod-error");
+  const interviewView = document.getElementById("space-interview-view");
+  const dailyContainer = document.getElementById("space-daily-container");
+  const feedbackPanel = document.getElementById("space-feedback-panel");
+  const feedbackForm = document.getElementById("space-feedback-form");
+  const endScoreBtn = document.getElementById("space-end-score-btn");
+
+  if (!workspaceBtn || !interviewBtn || !hodForm) return;
+
+  let spaceDailyFrame = null;
+  let activeHodSession = null;
+  let feedbackLocked = false;
+
+  function hireApiBase() {
+    const host = window.location.hostname.toLowerCase();
+    return host === "localhost" || host === "127.0.0.1"
+      ? "http://localhost:8091"
+      : "https://hire.workcosmo.in";
+  }
+
+  function setMode(mode) {
+    const isInterview = mode === "interview";
+    loginForm?.classList.toggle("hidden", isInterview);
+    hodForm.classList.toggle("hidden", !isInterview);
+
+    workspaceBtn.style.background = isInterview ? "transparent" : "#ffffff";
+    workspaceBtn.style.color = isInterview ? "#64748b" : "#0f172a";
+    workspaceBtn.style.boxShadow = isInterview ? "none" : "0 1px 3px rgba(0,0,0,0.08)";
+
+    interviewBtn.style.background = isInterview ? "#ffffff" : "transparent";
+    interviewBtn.style.color = isInterview ? "#7c3aed" : "#64748b";
+    interviewBtn.style.boxShadow = isInterview ? "0 1px 3px rgba(0,0,0,0.08)" : "none";
+  }
+
+  workspaceBtn.addEventListener("click", () => setMode("workspace"));
+  interviewBtn.addEventListener("click", () => setMode("interview"));
+
+  if (new URLSearchParams(window.location.search).get("mode") === "interview") {
+    setMode("interview");
+  }
+
+  function updateSpaceOverall() {
+    const t = Math.min(10, Math.max(1, Number(document.getElementById("space-score-tech")?.value || 1)));
+    const c = Math.min(10, Math.max(1, Number(document.getElementById("space-score-comm")?.value || 1)));
+    const p = Math.min(10, Math.max(1, Number(document.getElementById("space-score-prob")?.value || 1)));
+    const el = document.getElementById("space-fb-overall");
+    if (el) el.textContent = `${Math.round(((t + c + p) / 30) * 100)}%`;
+  }
+
+  ["space-score-tech", "space-score-comm", "space-score-prob"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", updateSpaceOverall);
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    if (feedbackLocked) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  function openSpaceMandatoryFeedback() {
+    if (spaceDailyFrame) {
+      try { spaceDailyFrame.destroy(); } catch (_) {}
+      spaceDailyFrame = null;
+    }
+    dailyContainer?.classList.add("hidden");
+    endScoreBtn?.classList.add("hidden");
+    feedbackLocked = true;
+    updateSpaceOverall();
+    feedbackPanel?.classList.remove("hidden");
+  }
+
+  endScoreBtn?.addEventListener("click", openSpaceMandatoryFeedback);
+
+  hodForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (hodError) hodError.classList.add("hidden");
+    const email = document.getElementById("hod-email")?.value.trim();
+    const passkey = document.getElementById("hod-passkey")?.value.trim();
+    const submitBtn = hodForm.querySelector("button[type='submit']");
+    const orig = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Unlocking Interview...";
+
+    try {
+      const res = await fetch(`${hireApiBase()}/api/interviews/hod-unlock`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, passkey }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Invalid email or passkey.");
+
+      activeHodSession = data;
+      els.loginView.classList.add("hidden");
+      interviewView?.classList.remove("hidden");
+      document.getElementById("space-meet-title").textContent = `${data.candidateName} — ${data.round}`;
+      document.getElementById("space-meet-meta").textContent = `${data.companyName} • ${data.jobTitle}`;
+      document.getElementById("space-fb-meta").textContent = `${data.candidateName} • ${data.jobTitle} (${data.round})`;
+
+      if (data.feedbackSubmitted) {
+        feedbackLocked = false;
+        dailyContainer?.classList.add("hidden");
+        endScoreBtn?.classList.add("hidden");
+        feedbackPanel.innerHTML = `
+          <div style="text-align:center;padding:24px;">
+            <h2 style="color:#059669;">Evaluation Already Submitted</h2>
+            <p style="color:#64748b;">Recorded ${data.feedback?.overallScore ?? ""}% (${data.feedback?.decision || "Scored"}). HR can now proceed.</p>
+          </div>`;
+        feedbackPanel?.classList.remove("hidden");
+        return;
+      }
+
+      if (!data.meetingLink || !window.DailyIframe) {
+        openSpaceMandatoryFeedback();
+        return;
+      }
+
+      dailyContainer.innerHTML = "";
+      dailyContainer.classList.remove("hidden");
+      feedbackPanel?.classList.add("hidden");
+      endScoreBtn?.classList.remove("hidden");
+
+      spaceDailyFrame = window.DailyIframe.createFrame(dailyContainer, {
+        showLeaveButton: true,
+        showFullscreenButton: true,
+        iframeStyle: { width: "100%", height: "100%", minHeight: "75vh", border: "0" },
+      });
+
+      spaceDailyFrame.on("left-meeting", openSpaceMandatoryFeedback);
+      await spaceDailyFrame.join({
+        url: data.meetingLink,
+        userName: data.interviewer || email,
+      });
+    } catch (err) {
+      if (hodError) {
+        hodError.textContent = err.message;
+        hodError.classList.remove("hidden");
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = orig;
+    }
+  });
+
+  feedbackForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!activeHodSession) return;
+    const fbError = document.getElementById("space-fb-error");
+    const btn = document.getElementById("space-fb-submit");
+    if (fbError) fbError.classList.add("hidden");
+    btn.disabled = true;
+    btn.textContent = "Submitting Scorecard...";
+
+    try {
+      const fd = new FormData(feedbackForm);
+      const res = await fetch(`${hireApiBase()}/api/interviews/submit-feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          interviewId: activeHodSession.interviewId,
+          token: activeHodSession.feedbackToken,
+          technical: Number(fd.get("technical")),
+          communication: Number(fd.get("communication")),
+          problemSolving: Number(fd.get("problemSolving")),
+          decision: String(fd.get("decision") || ""),
+          notes: String(fd.get("notes") || "").trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Failed to submit scorecard.");
+
+      feedbackLocked = false;
+      feedbackPanel.innerHTML = `
+        <div style="text-align:center;padding:24px;">
+          <h2 style="color:#059669;">Scorecard Submitted</h2>
+          <p style="color:#64748b;">Recorded ${data.feedback?.overallScore ?? ""}% (${data.feedback?.decision || ""}). HR can now proceed with this candidate.</p>
+        </div>`;
+    } catch (err) {
+      if (fbError) {
+        fbError.textContent = err.message;
+        fbError.classList.remove("hidden");
+      }
+      btn.disabled = false;
+      btn.textContent = "Submit Scorecard & Unlock HR";
+    }
+  });
+})();

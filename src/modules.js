@@ -12,30 +12,6 @@ export const WORKCOSMO_MODULES = Object.freeze([
     status: "live",
   },
   {
-    key: "core",
-    productName: "Workcosmo Core",
-    shortName: "CosmoCore",
-    label: "Core",
-    description:
-      "Employee records, documents, HR operations, and lifecycle workflows.",
-    icon: "fa-id-card-clip",
-    subdomain: "core",
-    featureKey: "coreModule",
-    status: "live",
-  },
-  {
-    key: "perform",
-    productName: "Workcosmo Perform",
-    shortName: "CosmoPerform",
-    label: "Perform",
-    description:
-      "Goals, performance cycles, reviews, and manager feedback workflows.",
-    icon: "fa-chart-line",
-    subdomain: "perform",
-    featureKey: "performModule",
-    status: "live",
-  },
-  {
     key: "ai",
     productName: "Workcosmo AI",
     shortName: "CosmoAI",
@@ -90,10 +66,6 @@ export function buildModuleUrl(moduleKey, companyId, ssoToken = "") {
   if (isLocal) {
     if (moduleKey === "hire") {
       url = `http://localhost:8091/app/index.html?companyId=${cid}`;
-    } else if (moduleKey === "core") {
-      url = `http://localhost:8093/index.html?companyId=${cid}`;
-    } else if (moduleKey === "perform") {
-      url = `http://localhost:8094/index.html?companyId=${cid}`;
     } else if (moduleKey === "ai") {
       url = `http://localhost:8095/index.html?companyId=${cid}`;
     } else {
@@ -104,8 +76,7 @@ export function buildModuleUrl(moduleKey, companyId, ssoToken = "") {
   }
 
   if (ssoToken) {
-    const separator = url.includes("?") ? "&" : "?";
-    url += `${separator}ssoToken=${encodeURIComponent(ssoToken)}`;
+    url += `#ssoToken=${encodeURIComponent(ssoToken)}`;
   }
   return url;
 }
