@@ -7,6 +7,9 @@
   <title>Workcosmo Space</title>
   <meta name="description" content="Unified Workcosmo login, company dashboard, and product launcher." />
   <link rel="icon" type="image/png" href="https://workcosmo.in/src/images/wc_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script crossorigin src="https://unpkg.com/@daily-co/daily-js"></script>
   <link rel="stylesheet" href="./styles.css" />
@@ -22,9 +25,14 @@
           <span>Workcosmo Space</span>
         </a>
         <div class="brand-copy">
-          <p class="eyebrow">Company Operating System</p>
+          <p class="eyebrow">Workcosmo Operating System</p>
           <h1>Enter your Space.</h1>
-          <p>One identity layer for Hire and AI.</p>
+          <p>One unified identity layer for Workcosmo Hire, Embedded HOD Interviews, and OpenRouter AI—zero app-switching.</p>
+          <div class="space-pillars">
+            <div class="space-pillar-pill"><i class="fas fa-fingerprint"></i> Single Sign-On</div>
+            <div class="space-pillar-pill"><i class="fas fa-video"></i> Embedded Daily.co &amp; HOD Passkeys</div>
+            <div class="space-pillar-pill"><i class="fas fa-brain"></i> Workspace AI &amp; Team Chat</div>
+          </div>
         </div>
       </div>
 
@@ -172,11 +180,8 @@
           <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Workcosmo" />
           <span>Workcosmo Space</span>
         </a>
-        <div class="top-bar-actions" style="display: flex; gap: 8px">
-          <button id="show-chat-btn" type="button" class="top-bar-button">
-            <i class="fas fa-comments"></i>
-            Chat
-          </button>
+        <div class="top-bar-actions" style="display: flex; gap: 10px; align-items: center;">
+          <span class="status-pill" id="status">active</span>
           <button id="sign-out" type="button" class="top-bar-button">
             <i class="fas fa-arrow-right-from-bracket"></i>
             Sign out
@@ -186,14 +191,15 @@
 
       <div class="dashboard-main">
         <div class="dashboard-scroll">
-          <header class="dashboard-hero">
+          <header class="dashboard-hero dashboard-hero-modern">
             <div class="hero-copy">
               <p class="eyebrow hero-eyebrow" id="greeting">Good morning</p>
               <h2 id="welcome-title">Welcome back</h2>
               <p class="hero-subtitle" id="user-email">user@example.com</p>
             </div>
-            <div class="hero-badge">
-              <span class="status-pill" id="status">active</span>
+            <div class="hero-meta-chip">
+              <i class="fas fa-shield-halved"></i>
+              <span>Single Sign-On Active</span>
             </div>
           </header>
 
@@ -213,12 +219,23 @@
               </div>
             </article>
             <article class="stat-card stat-card--orange">
-              <div class="stat-icon"><i class="fas fa-puzzle-piece"></i></div>
+              <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
               <div>
-                <p class="stat-label">Active Modules</p>
+                <p class="stat-label">Active Apps</p>
                 <p class="stat-value" id="modules-count">0</p>
               </div>
             </article>
+          </section>
+
+          <section class="dashboard-apps-section" aria-label="Your applications">
+            <div class="dashboard-section-header">
+              <div>
+                <p class="eyebrow" style="margin-bottom: 4px;">Launchpad</p>
+                <h3>Your Workcosmo Applications</h3>
+              </div>
+              <span class="apps-hint">One-click SSO launch</span>
+            </div>
+            <div id="modules-grid" class="modules-grid"></div>
           </section>
         </div>
       </div>
@@ -227,180 +244,6 @@
         <div id="modules-dock" class="modules-dock"></div>
       </div>
     </section>
-
-    <!-- Fullscreen Chat Modal Overlay -->
-    <div id="chat-modal" class="chat-modal-overlay hidden">
-      <div class="chat-modal-container animate-scale-up">
-        <button id="close-chat-btn" class="chat-modal-close-btn" aria-label="Close Chat">
-          <i class="fas fa-xmark"></i>
-        </button>
-
-        <div class="messenger-area">
-          <div class="messenger-shell">
-            <!-- Sidebar: Contact List -->
-            <aside class="messenger-sidebar">
-              <div class="sidebar-header">
-                <h3>Messages</h3>
-                <button class="new-message-btn" aria-label="New Message">
-                  <i class="fas fa-edit"></i>
-                </button>
-              </div>
-              <div class="sidebar-search">
-                <i class="fas fa-search search-icon"></i>
-                <input type="search" placeholder="Search messages..." aria-label="Search messages" />
-              </div>
-              <div class="sidebar-tabs">
-                <button class="tab active">All</button>
-                <button class="tab">Unread</button>
-                <button class="tab">Groups</button>
-              </div>
-              <div class="sidebar-contacts" id="sidebar-contacts">
-                <button class="contact-item active" data-channel="team">
-                  <div class="contact-avatar team-avatar">
-                    <i class="fas fa-users"></i>
-                  </div>
-                  <div class="contact-info">
-                    <div class="contact-top">
-                      <span class="contact-name">Team Chat
-                        <i class="fas fa-check-circle verified-icon"></i></span>
-                      <span class="contact-time">10:30 AM</span>
-                    </div>
-                    <div class="contact-bottom">
-                      <span class="contact-preview">Company group conversation</span>
-                      <span class="unread-badge">2</span>
-                    </div>
-                  </div>
-                </button>
-                <button class="contact-item" data-channel="support">
-                  <div class="contact-avatar support-avatar">
-                    <i class="fas fa-headset"></i>
-                  </div>
-                  <div class="contact-info">
-                    <div class="contact-top">
-                      <span class="contact-name">Workcosmo Support</span>
-                      <span class="contact-time">Yesterday</span>
-                    </div>
-                    <div class="contact-bottom">
-                      <span class="contact-preview">AI help & raise tickets</span>
-                    </div>
-                  </div>
-                  <span class="support-badge">AI</span>
-                </button>
-              </div>
-            </aside>
-
-            <!-- Chat Pane -->
-            <div class="messenger-chat">
-              <!-- Team Chat Channel -->
-              <div id="channel-team" class="channel-pane active">
-                <div class="chat-pane-header">
-                  <div class="chat-pane-title">
-                    <div class="contact-avatar team-avatar sm">
-                      <i class="fas fa-users"></i>
-                    </div>
-                    <div>
-                      <h4>
-                        Team Chat
-                        <i class="fas fa-check-circle verified-icon"></i>
-                      </h4>
-                      <span class="chat-pane-status">Company group conversation</span>
-                    </div>
-                  </div>
-                  <div class="chat-pane-actions">
-                    <button><i class="fas fa-phone-alt"></i></button>
-                    <button><i class="fas fa-video"></i></button>
-                    <button><i class="fas fa-info-circle"></i></button>
-                    <button><i class="fas fa-ellipsis-v"></i></button>
-                  </div>
-                </div>
-                <div id="chat-messages" class="chat-messages">
-                  <div class="date-divider"><span>Today</span></div>
-                  <!-- Messages loaded dynamically -->
-                </div>
-                <form id="chat-form" class="chat-composer">
-                  <div class="composer-inner">
-                    <button type="button" class="composer-icon-btn">
-                      <i class="fas fa-paperclip"></i>
-                    </button>
-                    <input type="text" id="chat-input" placeholder="Type a message..." required autocomplete="off" />
-                    <button type="button" class="composer-icon-btn">
-                      <i class="far fa-smile"></i>
-                    </button>
-                    <button type="submit" aria-label="Send message" class="send-btn">
-                      <i class="fas fa-paper-plane"></i>
-                    </button>
-                  </div>
-                </form>
-              </div>
-
-              <!-- Support Channel -->
-              <div id="channel-support" class="channel-pane">
-                <div class="chat-pane-header">
-                  <div class="chat-pane-title">
-                    <div class="contact-avatar support-avatar sm">
-                      <i class="fas fa-headset"></i>
-                    </div>
-                    <div>
-                      <h4>Workcosmo Support</h4>
-                      <span class="chat-pane-status support-label"><i class="fas fa-robot"></i> AI-powered</span>
-                    </div>
-                  </div>
-                  <div class="chat-pane-actions">
-                    <button><i class="fas fa-info-circle"></i></button>
-                    <button><i class="fas fa-ellipsis-v"></i></button>
-                  </div>
-                </div>
-                <div id="support-ai-messages" class="chat-messages">
-                  <div class="date-divider"><span>Today</span></div>
-                  <div class="support-msg assistant">
-                    <div class="msg-avatar">
-                      <i class="fas fa-headset"></i>
-                    </div>
-                    <div class="msg-content">
-                      <p>
-                        👋 Hello! I'm your Workcosmo Support Guide. Ask me
-                        anything — password resets, module access, billing, or
-                        any issue. If I can't resolve it, I'll help you raise
-                        a ticket to our team.
-                      </p>
-                      <span class="msg-time">10:20 AM</span>
-                    </div>
-                  </div>
-                </div>
-                <div id="support-ticket-form" class="ticket-inline-form hidden">
-                  <div class="ticket-form-header">
-                    <h5>
-                      <i class="fas fa-ticket-alt"></i> Raise a Support Ticket
-                    </h5>
-                    <button type="button" id="btn-cancel-ticket" class="ticket-close">
-                      <i class="fas fa-xmark"></i>
-                    </button>
-                  </div>
-                  <form id="ticket-form">
-                    <input type="text" id="ticket-subject" placeholder="Subject" required />
-                    <textarea id="ticket-desc" rows="3" placeholder="Describe the issue…" required></textarea>
-                    <button type="submit" class="btn-primary">
-                      Submit Ticket
-                    </button>
-                  </form>
-                </div>
-                <div class="chat-composer support-composer" id="support-composer">
-                  <div class="composer-inner">
-                    <button type="button" id="btn-ticket-trigger" class="composer-icon-btn" title="Raise a ticket">
-                      <i class="fas fa-ticket-alt"></i>
-                    </button>
-                    <input type="text" id="support-ai-input" placeholder="Ask support…" autocomplete="off" />
-                    <button type="button" id="support-ai-send" aria-label="Send to AI" class="send-btn">
-                      <i class="fas fa-paper-plane"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </main>
 
   <script type="module" src="./src/space.js"></script>

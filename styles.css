@@ -2339,3 +2339,254 @@ button:disabled {
     height: 38px !important;
     font-size: 13.5px !important;
 }
+
+/* =========================================================
+   MODERN APPLE / DESIGN-SYSTEM OVERRIDES FOR SPACE
+   ========================================================= */
+:root {
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+.brand-panel {
+    background:
+        radial-gradient(800px 500px at 20% 10%, rgba(37, 99, 235, 0.36), transparent 60%),
+        radial-gradient(600px 420px at 90% 85%, rgba(124, 58, 237, 0.28), transparent 60%),
+        #070b14;
+    position: relative;
+}
+
+.space-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.space-pillar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.space-pillar-pill i {
+    color: #93c5fd;
+}
+
+.login-card {
+    border-radius: 24px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.1);
+}
+
+.dashboard-top-bar,
+.modules-dock {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.stat-value,
+#modules-count {
+    font-variant-numeric: tabular-nums;
+}
+
+button,
+.dock-module,
+.top-bar-button {
+    transition: transform 140ms var(--ease-apple), box-shadow 200ms var(--ease-apple), background-color 180ms ease;
+}
+
+button:active,
+.dock-module:active,
+.top-bar-button:active {
+    transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Redesigned Space Homepage & App Launchpad */
+.dashboard-hero-modern {
+    background:
+        radial-gradient(650px 320px at 95% 0%, rgba(37, 99, 235, 0.24), transparent 60%),
+        linear-gradient(135deg, #070b14 0%, #0f172a 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 36px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.28);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.dashboard-hero-modern .hero-eyebrow {
+    color: #93c5fd;
+}
+
+.dashboard-hero-modern h2 {
+    color: #ffffff;
+    font-size: clamp(26px, 3.2vw, 38px);
+    letter-spacing: -0.03em;
+    margin: 4px 0 6px;
+}
+
+.dashboard-hero-modern .hero-subtitle {
+    color: #94a3b8;
+    margin: 0;
+}
+
+.hero-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.hero-meta-chip i {
+    color: #34d399;
+}
+
+.dashboard-apps-section {
+    margin-top: 32px;
+}
+
+.dashboard-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.dashboard-section-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+}
+
+.apps-hint {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.app-launch-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    transition: transform 180ms var(--ease-apple), border-color 180ms ease, box-shadow 220ms var(--ease-apple);
+}
+
+.app-launch-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(37, 99, 235, 0.32);
+    box-shadow: 0 20px 44px -16px rgba(37, 99, 235, 0.18);
+}
+
+.app-launch-card:active {
+    transform: scale(0.98);
+}
+
+.app-launch-card--disabled {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.app-launch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.app-launch-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.app-launch-card[data-module="ai"] .app-launch-icon {
+    background: #fff7ed;
+    color: #f97316;
+}
+
+.app-launch-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.app-launch-card[data-module="ai"] .app-launch-badge {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.app-launch-card h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.app-launch-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.5;
+}
